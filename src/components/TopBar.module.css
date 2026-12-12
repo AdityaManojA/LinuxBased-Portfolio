@@ -1,0 +1,252 @@
+/* TopBar.module.css */
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 14px;
+  background: #0a0f0d;
+  border-bottom: 1px solid #1e3328;
+  flex-shrink: 0;
+  gap: 12px;
+  z-index: 100;
+  position: relative;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logoSquare {
+  font-size: 0.9rem;
+}
+
+.logoText {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #45f58a;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.separator {
+  color: #1e3328;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+.modeTag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: #e8ba62;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border: 1px solid #2a3a28;
+  border-radius: 2px;
+  background: rgba(232, 186, 98, 0.05);
+}
+
+.termIcon {
+  color: #45f58a;
+  font-weight: 700;
+}
+
+.folderIcon {
+  font-size: 0.8rem;
+}
+
+/* Center widgets */
+.center {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  justify-content: center;
+}
+
+.widget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.widgetLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: #4a6655;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.widgetVal {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: #78a487;
+}
+
+.widgetValGreen {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: #45f58a;
+}
+
+.cpuBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.cpuBar {
+  width: 3px;
+  background: #248f52;
+  border-radius: 1px;
+  min-height: 2px;
+  transition: height 0.5s ease;
+}
+
+/* Right controls */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.soundBtn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #78a487;
+  background: transparent;
+  border: 1px solid #1e3328;
+  padding: 3px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.soundBtn:hover {
+  color: #45f58a;
+  border-color: #45f58a;
+  background: rgba(69, 245, 138, 0.05);
+}
+
+.soundBtn:focus-visible {
+  outline: 2px solid #45f58a;
+  outline-offset: 2px;
+}
+
+.switchBtn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #62d4e8;
+  background: transparent;
+  border: 1px solid #1e4a5a;
+  padding: 3px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.switchBtn:hover {
+  background: rgba(98, 212, 232, 0.08);
+  border-color: #62d4e8;
+}
+
+.switchBtn:focus-visible {
+  outline: 2px solid #62d4e8;
+  outline-offset: 2px;
+}
+
+.exitBtn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #ff7272;
+  background: transparent;
+  border: 1px solid #3a1e1e;
+  padding: 3px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exitBtn:hover {
+  background: rgba(255, 114, 114, 0.08);
+  border-color: #ff7272;
+}
+
+.exitBtn:focus-visible {
+  outline: 2px solid #ff7272;
+  outline-offset: 2px;
+}
+
+.clock {
+  text-align: right;
+  cursor: default;
+}
+
+.clockTime {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #d4f5dc;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.clockDate {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: #4a6655;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .center {
+    display: none;
+  }
+
+  .logoText {
+    font-size: 0.65rem;
+  }
+
+  .switchBtn, .exitBtn {
+    font-size: 0.58rem;
+    padding: 2px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topBar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .soundBtn {
+    display: none;
+  }
+
+  .clock {
+    display: none;
+  }
+}

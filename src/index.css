@@ -1,0 +1,282 @@
+/* ============================================
+   LINUX PORTFOLIO OS — Global Design System
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap');
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  --bg-root: #07100b;
+  --bg-deep: #0a0f0d;
+  --bg-panel: #111814;
+  --bg-panel-2: #151d18;
+  --bg-panel-3: #1a2520;
+  --bg-hover: #1e2e28;
+  --border: #1e3328;
+  --border-bright: #2a4a38;
+
+  --green-primary: #45f58a;
+  --green-dim: #248f52;
+  --green-faint: #0d3320;
+  --green-glow: rgba(69, 245, 138, 0.15);
+  --green-glow-strong: rgba(69, 245, 138, 0.3);
+
+  --amber: #e8ba62;
+  --amber-dim: #8f6b2a;
+  --cyan: #62d4e8;
+  --cyan-dim: #2a7a8f;
+  --coral: #ff7272;
+  --purple: #b87aff;
+
+  --text-primary: #d4f5dc;
+  --text-secondary: #78a487;
+  --text-muted: #4a6655;
+  --text-bright: #f0fff6;
+
+  --font-pixel: 'VT323', monospace;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  --shadow-green: 0 0 20px rgba(69, 245, 138, 0.1);
+  --shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 40px rgba(69, 245, 138, 0.08);
+  
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-root);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--green-dim);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-primary);
+}
+
+/* ---- Skip to content ---- */
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 0;
+  z-index: 9999;
+  background: var(--green-primary);
+  color: var(--bg-root);
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* ---- Utility Classes ---- */
+.mono { font-family: var(--font-mono); }
+.pixel { font-family: var(--font-pixel); }
+.text-green { color: var(--green-primary); }
+.text-amber { color: var(--amber); }
+.text-cyan { color: var(--cyan); }
+.text-coral { color: var(--coral); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+
+/* ---- CRT Scanlines ---- */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---- Glow border ---- */
+.glow-border {
+  border: 1px solid var(--green-dim);
+  box-shadow: 0 0 10px rgba(69, 245, 138, 0.1), inset 0 0 10px rgba(69, 245, 138, 0.02);
+}
+
+/* ---- Animations ---- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanline-move {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, 2px); }
+  80% { transform: translate(1px, -2px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(69, 245, 138, 0.1); }
+  50% { box-shadow: 0 0 25px rgba(69, 245, 138, 0.25); }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes noise {
+  0% { background-position: 0 0; }
+  10% { background-position: -5% -10%; }
+  20% { background-position: -15% 5%; }
+  30% { background-position: 7% -25%; }
+  40% { background-position: 20% 25%; }
+  50% { background-position: -25% 10%; }
+  60% { background-position: 15% 5%; }
+  70% { background-position: 0 15%; }
+  80% { background-position: 25% 35%; }
+  90% { background-position: -10% 10%; }
+  100% { background-position: 0 0; }
+}
+
+@keyframes bootProgress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Blinking cursor ---- */
+.cursor-blink {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: var(--green-primary);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+}
+
+/* ---- Button base ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--border-bright);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  border-color: var(--green-primary);
+  color: var(--green-primary);
+  background: var(--green-faint);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--green-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--green-primary);
+  color: var(--bg-root);
+  border-color: var(--green-primary);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: #6bffa5;
+  color: var(--bg-root);
+  border-color: #6bffa5;
+  box-shadow: 0 0 20px rgba(69, 245, 138, 0.4);
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: var(--green-dim);
+  color: var(--text-bright);
+}
